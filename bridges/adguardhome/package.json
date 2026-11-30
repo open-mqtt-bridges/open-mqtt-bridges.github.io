@@ -22,7 +22,7 @@
     "start": "node dist/index.js"
   },
   "devDependencies": {
-    "@types/node": "^26.6.6",
+    "@types/node": "^26.6.11",
     "@types/signale": "^1.4.7",
     "@vercel/ncc": "^0.45.0",
     "nodemon": "^3.1.14",
