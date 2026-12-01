@@ -41,7 +41,7 @@ description: 'Implementation tasks for the AdGuard Home and Philips Hue Rust por
 **Independent test**: Replace and restore each image in an isolated environment, with unchanged config, the old digest, and only one live consumer.
 
 - [x] T009 [P] [US3] Execute and record the AdGuard Home replacement/rollback in `docs/bridges/adguardhome/verification.md`; validate one telemetry read and command after each transition.
-- [ ] T010 [P] [US3] Execute and record the Hue replacement/rollback in `docs/bridges/philips-hue/verification.md`; validate liveness, readiness, discovery, and one light command after each transition.
+- [x] T010 [P] [US3] Execute and record the Hue replacement/rollback in `docs/bridges/philips-hue/verification.md`; validate liveness, readiness, discovery, and one light command after each transition.
 
 ## Final Phase: Cross-cutting verification
 
