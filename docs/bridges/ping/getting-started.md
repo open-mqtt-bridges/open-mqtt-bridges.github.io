@@ -3,6 +3,8 @@
 Use a Linux Docker Engine with Compose on `linux/amd64` or `linux/arm64`.
 Have an MQTT 3.1.1 broker and at least one reachable IPv4 target ready.
 
+The bridge probes only the IPv4 targets you list in the configuration. Use stable IDs to keep existing MQTT topic paths when you redeploy.
+
 ## Prepare the configuration
 
 ```bash
@@ -34,3 +36,5 @@ target you know is reachable for the first check. A timeout publishes `false`
 without a new latency value.
 See the [MQTT contract](./mqtt.md) for timeout and error behavior. If messages
 are missing, check [troubleshooting](./troubleshooting.md).
+
+If you are replacing an existing Ping deployment, follow the [cutover and rollback steps](./operations.md#legacy-cutover-and-rollback).

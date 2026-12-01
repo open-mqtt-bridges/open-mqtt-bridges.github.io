@@ -2,6 +2,8 @@
 
 Start with one PocketBase collection and one MQTT topic prefix. The configured PocketBase identity needs list and view access to that collection.
 
+Use `events` to react to changes, `latest` for a current snapshot, or `records` for a retained view of each record. The [MQTT contract](./mqtt.md) explains the retention behavior of each mode.
+
 ## Configure the connection and collection
 
 Copy the tracked examples and then replace every placeholder with your own deployment values:

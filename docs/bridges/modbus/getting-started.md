@@ -88,4 +88,6 @@ docker compose exec modbus-mqtt-bridge /modbus-mqtt-bridge --healthcheck --confi
 - [Configuration](./configuration) for full field reference
 - [Topic Contract](./topic-contract) for MQTT path and payload rules
 - [Deployment](./deployment) for production container setups
+- [Concepts](./concepts) and [Architecture](./architecture) for how polling and writes work
+- [Operations](./operations) for monitoring a running bridge
 - [Troubleshooting](./troubleshooting) when values do not flow as expected

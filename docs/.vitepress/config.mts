@@ -26,9 +26,9 @@ const topics = [
   'troubleshooting',
 ];
 const labels = { mqtt: 'MQTT contract', 'topic-contract': 'MQTT contract' };
-// The Guide navbar link already points to the bridge landing page.
+const guideStart = '/getting-started';
 const sidebar = [...new Set([...topics, ...pages.map((file) => file.slice(0, -3))])]
-  .filter((page) => page !== 'index' && pages.includes(`${page}.md`))
+  .filter((page) => pages.includes(`${page}.md`))
   .map((page) => ({
     text: labels[page] ?? (page[0].toUpperCase() + page.slice(1)).replaceAll('-', ' '),
     link: `/${page}`,
@@ -41,11 +41,6 @@ const config = defineConfig({
   outDir: `../.output/guides/${slug}`,
   cleanUrls: true,
   lastUpdated: true,
-  transformPageData({ frontmatter }) {
-    if (bridgeLogo && frontmatter.layout === 'home' && frontmatter.hero && !frontmatter.hero.image) {
-      frontmatter.hero.image = { src: bridgeLogo, alt: `${name} MQTT Bridge logo` };
-    }
-  },
   themeConfig: {
     siteTitle: 'Open MQTT Bridges',
     logo: inlineWebsiteLogo('/assets/logo.svg'),
@@ -53,14 +48,14 @@ const config = defineConfig({
     bridgeLogo,
     outline: { level: 'deep', label: 'On this page' },
     nav: [
-      { text: 'Guide', link: '/' },
+      { text: 'Guide', link: guideStart },
       {
         text: 'Bridges',
         items: [
           { text: 'All bridges', link: 'https://open-mqtt-bridges.github.io/#bridges', target: '_self', noIcon: true },
           ...catalog.map(({ slug: bridgeSlug, name, documentation, documentationType }) => ({
             text: name,
-            link: bridgeSlug === slug ? '/' : documentation,
+            link: bridgeSlug === slug ? guideStart : documentation,
             ...(documentationType === 'site' && bridgeSlug !== slug ? { target: '_self', noIcon: true } : {}),
           })),
         ],

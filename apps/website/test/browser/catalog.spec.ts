@@ -69,9 +69,12 @@ for (const width of [320, 1280]) {
     for (const { slug, name, documentation } of catalog) {
       await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute(
         'href',
-        slug === 'modbus' ? '/modbus/' : documentation,
+        slug === 'modbus' ? '/modbus/getting-started' : documentation,
       );
     }
+    await page.getByRole('link', { name: 'Modbus', exact: true }).click();
+    await expect(page).toHaveURL('/modbus/getting-started');
+    await expect(page.getByRole('heading', { name: 'Getting started', level: 1 })).toBeVisible();
   });
 }
 
@@ -94,9 +97,14 @@ test('guide branding links home and the outline includes subsection headings', a
   await expect(page).toHaveURL('/#bridges');
 });
 
-test('the PocketBase overview shows its bridge logo', async ({ page }) => {
+test('the legacy PocketBase URL opens Getting started with its bridge logo', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 780 });
   await page.goto('/pocketbase/');
-  await expect(page.getByRole('img', { name: 'PocketBase MQTT Bridge logo' })).toBeVisible();
+  await expect(page).toHaveURL('/pocketbase/getting-started');
+  await expect(page.getByRole('heading', { name: 'Getting started', level: 1 })).toBeVisible();
+  const bridgeBrand = page.getByRole('navigation', { name: 'Sidebar Navigation' }).locator('.bridge-brand');
+  await expect(bridgeBrand).toHaveText('PocketBase MQTT Bridge');
+  await expect(bridgeBrand.locator('img')).toBeVisible();
 });
 
 test.describe('without JavaScript', () => {

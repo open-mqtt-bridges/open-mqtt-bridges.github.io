@@ -1,6 +1,6 @@
 # Getting started
 
-Start with one external monitor on a Linux host. The bridge reads the monitor's controls over DDC/CI and exposes them through MQTT.
+Start with one external monitor on a Linux host. The bridge reads DDC/CI controls such as brightness, contrast, input source and power mode and exposes them through MQTT.
 
 ## Before you begin
 

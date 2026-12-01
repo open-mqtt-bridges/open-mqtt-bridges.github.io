@@ -2,6 +2,8 @@
 
 Connect one AdGuard Home server to an MQTT broker and confirm that the bridge can publish its status and DNS statistics.
 
+The bridge slows polling after consecutive upstream failures. It can also handle commands to refresh status or statistics and toggle protection; see the [MQTT contract](./mqtt.md).
+
 ## Before you begin
 
 - Have the AdGuard Home URL and credentials available. Use the same scheme and port as the server's web interface.
