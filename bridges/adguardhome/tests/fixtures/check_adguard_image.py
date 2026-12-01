@@ -116,6 +116,10 @@ def verify(image, readycheck, fixture_image, expect_legacy_parse_failure):
                 time.sleep(0.2)  # Drain the previous client's last will before the next case.
                 print(f"AdGuard commands passed (whole={whole}, keys={keys})")
             docker("rm", "-f", observer)
+        except (AssertionError, subprocess.SubprocessError):
+            logs = docker("logs", bridge, check=False)
+            print(logs.stdout + logs.stderr)
+            raise
         finally:
             docker("rm", "-f", bridge, observer, api, broker, check=False)
             docker("network", "rm", network)
@@ -125,7 +129,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("image")
     parser.add_argument("--fixture-image", default="adguard-node:baseline")
-    parser.add_argument("--readycheck", nargs="+", default=["node", "readycheck.cjs"])
+    parser.add_argument("--native-readycheck", metavar="BINARY")
     parser.add_argument("--expect-legacy-parse-failure", action="store_true")
     args = parser.parse_args()
-    verify(args.image, args.readycheck, args.fixture_image, args.expect_legacy_parse_failure)
+    probe = (
+        [args.native_readycheck, "--readycheck"]
+        if args.native_readycheck
+        else ["node", "readycheck.cjs"]
+    )
+    verify(args.image, probe, args.fixture_image, args.expect_legacy_parse_failure)

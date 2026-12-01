@@ -8,6 +8,7 @@ docs/.vitepress/cache/
 .env.*
 
 # AdGuard Home
+/bridges/adguardhome/target/
 /bridges/adguardhome/**/build/
 /bridges/adguardhome/**/.DS_Store
 /bridges/adguardhome/**/*.env
