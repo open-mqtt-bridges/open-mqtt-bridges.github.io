@@ -12,7 +12,7 @@ description: 'Implementation tasks for the AdGuard Home and Philips Hue Rust por
 
 **Purpose**: Establish repeatable local fixtures while keeping both current entry points working.
 
-- [ ] T001 Record the Node build revision and fixture invocation in `specs/912-port-adguard-hue-to-rust/quickstart.md`; verify both baseline images build and start with synthetic configs on an isolated broker network.
+- [x] T001 Record the Node build revision and fixture invocation in `specs/912-port-adguard-hue-to-rust/quickstart.md`; verify both baseline images build and start with synthetic configs on an isolated broker network.
 
 ## Phase 2: Foundational
 
