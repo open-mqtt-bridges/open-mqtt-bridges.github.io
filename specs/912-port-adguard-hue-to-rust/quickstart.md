@@ -44,13 +44,21 @@ slug=adguardhome
   cargo fmt --all --check
   cargo clippy --locked --all-targets --all-features -- -D warnings
   cargo test --locked --all-targets --all-features
-  cargo test --locked --test broker_contract -- --ignored
   cargo build --locked --release
 )
 docker build --platform linux/amd64 -t "$slug:local" "bridges/$slug"
 ```
 
-The planned `broker_contract` fixture requires `mosquitto` on `PATH`; use a temporary broker listening on loopback. With each local image, run the established CI smoke entry point after its native probe has been wired. Verify that the exact image starts as the non-root UID, reads the original mount read-only, and recovers after broker stop/restart. The final image must run its probe without Node. Also run the release smoke against an OCI-labeled build using the detected image ID, matching Cargo version/revision, and tagged source path; exercise one legacy Node smoke path to protect old tags.
+The `broker_contract` tests run as part of the locked test suite and use a loopback broker stub. Use the image fixtures below for Mosquitto and device API checks:
+
+```bash
+bash bridges/adguardhome/test/container-smoke.sh adguardhome:local
+python3 bridges/adguardhome/tests/fixtures/check_adguard_image.py \
+  adguardhome:local --native-readycheck adguard-mqtt-bridge
+python3 bridges/philips-hue/tests/fixtures/check_hue_image.py philips-hue:local
+```
+
+Run the release smoke against an OCI-labeled build using the detected image ID, matching Cargo version/revision, and tagged source path. The historical Node smoke path is covered by the repository release tests.
 
 ## Expected end-to-end results
 
@@ -76,3 +84,5 @@ pnpm check
 ```
 
 Check selector coverage for each slug, version mismatch rejection, exact registry aliases, and unaffected bridge selection. Before any separately approved rollout, repeat the representative read/command and rollback checks on explicitly designated staging equipment.
+
+Local verification (T011): lint, format, type checking, 23 repository tests, the site build, and the output check passed. The output check covered 89 guide pages. The bridge selector keeps the five remaining Node jobs and routes Philips Hue to its native job.

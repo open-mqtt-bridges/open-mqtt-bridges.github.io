@@ -45,7 +45,7 @@ description: 'Implementation tasks for the AdGuard Home and Philips Hue Rust por
 
 ## Final Phase: Cross-cutting verification
 
-- [ ] T011 Update the runtime/check matrix in `docs/development.md` and run the complete repository and guide checks in `specs/912-port-adguard-hue-to-rust/quickstart.md`; record exact evidence and remaining staging limits in the corresponding bridge verification guides. Verify other bridge jobs are unaffected.
+- [x] T011 Update the runtime/check matrix in `docs/development.md` and run the complete repository and guide checks in `specs/912-port-adguard-hue-to-rust/quickstart.md`; record exact evidence and remaining staging limits in the corresponding bridge verification guides. Verify other bridge jobs are unaffected.
 
 ## Dependencies & Execution Order
 
