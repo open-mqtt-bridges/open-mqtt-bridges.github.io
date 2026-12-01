@@ -1,11 +1,14 @@
 <template>
   <UApp>
     <a href="#main" class="skip-link">Skip to content</a>
-    <UHeader :toggle="false" :ui="{ container: 'page-width max-sm:gap-1 max-sm:px-2', center: 'flex' }">
+    <UHeader
+      :toggle="false"
+      :ui="{ container: 'page-width max-sm:gap-1 max-sm:px-2', left: 'max-sm:min-w-0', center: 'flex' }"
+    >
       <template #left>
         <NuxtLink to="/" class="brand" aria-label="Open MQTT Bridges home">
-          <img src="/assets/logo.svg" width="36" height="36" alt="" />
-          <span>Open MQTT Bridges</span>
+          <img src="/assets/logo.svg" width="36" height="36" alt="" class="shrink-0" />
+          <span class="max-sm:whitespace-normal">Open MQTT Bridges</span>
         </NuxtLink>
       </template>
       <nav class="flex items-center gap-7 text-sm text-muted" aria-label="Main navigation">
