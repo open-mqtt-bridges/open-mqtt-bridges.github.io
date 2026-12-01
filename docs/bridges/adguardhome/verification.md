@@ -1,5 +1,16 @@
 # Readiness verification
 
+## Rust replacement and rollback
+
+On 2026-12-01, an isolated Mosquitto and AdGuard API fixture accepted the sequential Node → Rust → Node replacement with the same broker client ID and read-only `/app/.env` mount. Each step had one command consumer, reached readiness, accepted `push-status`, and published `adguard/status`. The Rust release image also passed broker loss and recovery and all four publication-mode combinations.
+
+- Reference image: `sha256:76633d71d20a72b75796871080563408e0b491c398a40fa1e643767c7e54f640`
+- Rust image: `sha256:c8a7b9957b69fe54ba1ea0c9b78ccde4c44c106b5e403eb31f99d53851767c14`
+
+The fixture used a nonempty password accepted by both runtimes. An explicitly empty password works with the Rust image but is rejected by the legacy Node image. No production service or physical device was changed.
+
+## Historical Node verification
+
 Verified locally on 2026-11-09. Public deployments remain pending the user’s merge approval.
 
 ## Checks
