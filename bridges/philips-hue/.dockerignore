@@ -1,5 +1,6 @@
 .git
 node_modules
+target
 dist
 coverage
 config/config.yml
