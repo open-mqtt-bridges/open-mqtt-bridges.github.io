@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@iconify-json/lucide": "^1.2.160",
-    "@nuxt/ui": "4.13.0",
+    "@nuxt/ui": "4.13.1",
     "nuxt": "4.7.0",
     "tailwindcss": "^4.3.5"
   },
