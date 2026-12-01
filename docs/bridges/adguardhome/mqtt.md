@@ -1,5 +1,7 @@
 # MQTT contract
 
+`${TOPIC}` in the examples is the configured `ADGUARD_TOPIC` prefix (`adguard` by default). Consumers can read status and statistics without sending commands when polling is enabled.
+
 ### Commands
 
 Commands are sent via the MQTT topic:
@@ -108,4 +110,3 @@ Enable or disable protection, then fetch status & publish to `${TOPIC}/status`.
   }
 }
 ```
-

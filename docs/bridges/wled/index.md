@@ -25,4 +25,10 @@ features:
     details: Define independent controllers and MQTT topics in one configuration file.
 ---
 
-Every installation is defined in `config/config.yml`. Continue with [configuration](/configuration), the [MQTT contract](/mqtt), or [Docker deployment](/deployment).
+## How it works
+
+Each configured controller has its own WebSocket connection and MQTT topic prefix. A single bridge process can therefore publish state for multiple controllers without mixing their topics.
+
+## Set up your first controller
+
+Follow [Getting started](./getting-started.md) before adding more devices to `config/config.yml`. The [MQTT contract](./mqtt.md) explains how to subscribe to state and why clients should publish commands without the retain flag.

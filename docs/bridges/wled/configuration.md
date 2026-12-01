@@ -1,6 +1,6 @@
 # Configuration
 
-All bridges use the same top-level shape:
+Configure the shared MQTT connection under `mqtt` and list the WLED controllers under `instances`:
 
 ```yaml
 mqtt:
