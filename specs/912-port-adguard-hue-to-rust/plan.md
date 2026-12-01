@@ -12,7 +12,7 @@ Replace the two Node runtimes with independent Rust binaries. Port and verify Ad
 
 **Language/Version**: Rust edition 2024, Rust 1.100.0 following Ping, one pinned toolchain and committed `Cargo.lock` per bridge.
 
-**Primary Dependencies**: Tokio, Serde/JSON, tracing, rumqttc with verified TLS, reqwest for upstream HTTP; dotenv parsing for both bridges, Serde-compatible YAML and Axum for Hue. See [research](research.md) for choices and validation boundaries.
+**Primary Dependencies**: Tokio, Serde/JSON, tracing, `rumqttc-v4-next` as the MQTT 3.1.1 candidate with verified TLS required, reqwest for upstream HTTP; dotenv parsing for both bridges, Serde-compatible YAML and Axum for Hue. See [research](research.md) for choices and validation boundaries.
 
 **Storage**: Existing environment and mounted files; read-only runtime config, no database, no data migration. Broker session ownership remains unchanged.
 
