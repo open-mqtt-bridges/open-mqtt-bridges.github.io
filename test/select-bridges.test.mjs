@@ -28,7 +28,7 @@ test('validates coverage even when nothing is affected and routes Ping to both j
 test('selects the owning bridge for source or guide changes, all for shared CI, none for website or archive work', () => {
   const active = ['wled', 'modbus'];
   assert.deepEqual(selectBridges(['bridges/wled/src/main.ts', 'README.md'], active), ['wled']);
-  assert.deepEqual(selectBridges(['docs/bridges/modbus/index.md'], active), ['modbus']);
+  assert.deepEqual(selectBridges(['docs/bridges/modbus/getting-started.md'], active), ['modbus']);
   assert.deepEqual(selectBridges(['.github/workflows/bridge-ci.yml'], active), ['modbus', 'wled']);
   assert.deepEqual(selectBridges(['archive/idm-energy/config.yml', 'docs/development.md'], active), []);
 });

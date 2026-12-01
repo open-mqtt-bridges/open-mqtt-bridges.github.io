@@ -41,6 +41,7 @@ for (const route of ['', 'imprint/', 'privacy-policy/']) {
     const path = new URL(url.pathname.slice(1), output);
     const candidates = [
       path,
+      new URL(`${url.pathname.slice(1)}.html`, output),
       new URL(
         `${url.pathname.replace(/^\//, '').replace(/\/$/, '')}${url.pathname === '/' ? '' : '/'}index.html`,
         output,

@@ -7,7 +7,7 @@
     "tag": "DNS",
     "initials": "AG",
     "repository": "https://github.com/open-mqtt-bridges/open-mqtt-bridges.github.io/tree/main/bridges/adguardhome",
-    "documentation": "https://open-mqtt-bridges.github.io/adguardhome/",
+    "documentation": "https://open-mqtt-bridges.github.io/adguardhome/getting-started",
     "documentationType": "site",
     "archived": false,
     "logo": "/assets/bridges/adguardhome.svg"
@@ -20,7 +20,7 @@
     "tag": "DDC/CI",
     "initials": "DP",
     "repository": "https://github.com/open-mqtt-bridges/open-mqtt-bridges.github.io/tree/main/bridges/display",
-    "documentation": "https://open-mqtt-bridges.github.io/display/",
+    "documentation": "https://open-mqtt-bridges.github.io/display/getting-started",
     "documentationType": "site",
     "archived": false,
     "logo": "/assets/bridges/display.svg"
@@ -33,7 +33,7 @@
     "tag": "Home Connect",
     "initials": "HC",
     "repository": "https://github.com/open-mqtt-bridges/open-mqtt-bridges.github.io/tree/main/bridges/homeconnect",
-    "documentation": "https://open-mqtt-bridges.github.io/homeconnect/",
+    "documentation": "https://open-mqtt-bridges.github.io/homeconnect/getting-started",
     "documentationType": "site",
     "archived": false,
     "logo": "/assets/bridges/homeconnect.svg"
@@ -46,7 +46,7 @@
     "tag": "Robotic mower",
     "initials": "LA",
     "repository": "https://github.com/open-mqtt-bridges/open-mqtt-bridges.github.io/tree/main/bridges/landroid",
-    "documentation": "https://open-mqtt-bridges.github.io/landroid/",
+    "documentation": "https://open-mqtt-bridges.github.io/landroid/getting-started",
     "documentationType": "site",
     "archived": false,
     "logo": "/assets/bridges/landroid.svg"
@@ -59,7 +59,7 @@
     "tag": "Modbus",
     "initials": "MB",
     "repository": "https://github.com/open-mqtt-bridges/open-mqtt-bridges.github.io/tree/main/bridges/modbus",
-    "documentation": "https://open-mqtt-bridges.github.io/modbus/",
+    "documentation": "https://open-mqtt-bridges.github.io/modbus/getting-started",
     "documentationType": "site",
     "archived": false,
     "logo": "/assets/bridges/modbus.svg"
@@ -72,7 +72,7 @@
     "tag": "Philips Hue",
     "initials": "PH",
     "repository": "https://github.com/open-mqtt-bridges/open-mqtt-bridges.github.io/tree/main/bridges/philips-hue",
-    "documentation": "https://open-mqtt-bridges.github.io/philips-hue/",
+    "documentation": "https://open-mqtt-bridges.github.io/philips-hue/getting-started",
     "documentationType": "site",
     "archived": false,
     "logo": "/assets/bridges/philips-hue.svg"
@@ -85,7 +85,7 @@
     "tag": "ICMP",
     "initials": "PI",
     "repository": "https://github.com/open-mqtt-bridges/open-mqtt-bridges.github.io/tree/main/bridges/ping",
-    "documentation": "https://open-mqtt-bridges.github.io/ping/",
+    "documentation": "https://open-mqtt-bridges.github.io/ping/getting-started",
     "documentationType": "site",
     "archived": false,
     "logo": null
@@ -98,7 +98,7 @@
     "tag": "PocketBase",
     "initials": "PB",
     "repository": "https://github.com/open-mqtt-bridges/open-mqtt-bridges.github.io/tree/main/bridges/pocketbase",
-    "documentation": "https://open-mqtt-bridges.github.io/pocketbase/",
+    "documentation": "https://open-mqtt-bridges.github.io/pocketbase/getting-started",
     "documentationType": "site",
     "archived": false,
     "logo": "/assets/bridges/pocketbase.svg"
@@ -111,7 +111,7 @@
     "tag": "Roborock",
     "initials": "RR",
     "repository": "https://github.com/open-mqtt-bridges/open-mqtt-bridges.github.io/tree/main/bridges/roborock",
-    "documentation": "https://open-mqtt-bridges.github.io/roborock/",
+    "documentation": "https://open-mqtt-bridges.github.io/roborock/getting-started",
     "documentationType": "site",
     "archived": false,
     "logo": "/assets/bridges/roborock.svg"
@@ -124,7 +124,7 @@
     "tag": "WLED",
     "initials": "WL",
     "repository": "https://github.com/open-mqtt-bridges/open-mqtt-bridges.github.io/tree/main/bridges/wled",
-    "documentation": "https://open-mqtt-bridges.github.io/wled/",
+    "documentation": "https://open-mqtt-bridges.github.io/wled/getting-started",
     "documentationType": "site",
     "archived": false,
     "logo": "/assets/bridges/wled.svg"

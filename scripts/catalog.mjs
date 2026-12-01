@@ -28,7 +28,7 @@ export function validateCatalog(catalog) {
     if (
       bridge.repository !== repository ||
       bridge.documentation !==
-        (readme ? `${originalRepository}#readme` : `https://open-mqtt-bridges.github.io/${bridge.slug}/`)
+        (readme ? `${originalRepository}#readme` : `https://open-mqtt-bridges.github.io/${bridge.slug}/getting-started`)
     ) {
       throw new Error(`Incorrect public URL: ${bridge.slug}`);
     }
