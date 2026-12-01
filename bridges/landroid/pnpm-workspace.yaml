@@ -15,4 +15,5 @@ overrides:
   ip-address@<=10.7.0: 10.7.4
   ip-address@<=10.7.3: 10.7.4
   minimatch: ^11.0.5
-  glob: ^14.0.4
+  glob: ^14.0.7
+  cross-spawn@7: ^7.1.2
