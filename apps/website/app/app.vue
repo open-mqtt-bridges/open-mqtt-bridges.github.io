@@ -1,16 +1,18 @@
 <template>
   <UApp>
     <a href="#main" class="skip-link">Skip to content</a>
-    <UHeader :toggle="false" :ui="{ container: 'page-width' }">
+    <UHeader :toggle="false" :ui="{ container: 'page-width max-sm:gap-1 max-sm:px-2', center: 'flex' }">
       <template #left>
         <NuxtLink to="/" class="brand" aria-label="Open MQTT Bridges home">
           <img src="/assets/logo.svg" width="36" height="36" alt="" />
           <span>Open MQTT Bridges</span>
         </NuxtLink>
       </template>
-      <nav class="hidden items-center gap-7 text-sm text-muted md:flex" aria-label="Main navigation">
-        <NuxtLink to="/#bridges" class="hover:text-highlighted">Bridges</NuxtLink>
-        <NuxtLink to="/#contribute" class="hover:text-highlighted">Contribute</NuxtLink>
+      <nav class="flex items-center gap-7 text-sm text-muted" aria-label="Main navigation">
+        <UDropdownMenu :items="bridgeMenu" :external-icon="false" :ui="{ content: 'min-w-40' }">
+          <UButton label="Bridges" trailing-icon="i-lucide-chevron-down" color="neutral" variant="ghost" size="sm" />
+        </UDropdownMenu>
+        <NuxtLink to="/#contribute" class="hidden hover:text-highlighted lg:inline">Contribute</NuxtLink>
       </nav>
       <template #right>
         <UColorModeButton />
@@ -72,6 +74,13 @@
 </template>
 
 <script setup lang="ts">
+import catalog from '../../../bridges.json';
+
+const bridgeMenu = [
+  [{ label: 'All bridges', to: '/#bridges' }],
+  catalog.map(({ name, documentation }) => ({ label: name, to: documentation })),
+];
+
 const { siteVersion, siteCommit } = useRuntimeConfig().public;
 const commitUrl = siteCommit
   ? `https://github.com/open-mqtt-bridges/open-mqtt-bridges.github.io/commit/${siteCommit}`

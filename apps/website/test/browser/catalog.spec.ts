@@ -28,6 +28,69 @@ test('search works with the keyboard at 320 pixels', async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test('the website bridge menu works with the keyboard at 320 pixels', async ({ page }) => {
+  await page.goto('/imprint');
+  const trigger = page.getByRole('button', { name: 'Bridges', exact: true });
+  await trigger.press('Enter');
+  const menu = page.getByRole('menu');
+  for (const { name, documentation } of catalog) {
+    await expect(menu.getByRole('menuitem', { name, exact: true })).toHaveAttribute('href', documentation);
+  }
+  await page.keyboard.press('Escape');
+  await expect(trigger).toBeFocused();
+  await expect(menu).toBeHidden();
+
+  await trigger.press('Enter');
+  await menu.getByRole('menuitem', { name: 'All bridges' }).press('Enter');
+  await expect(page).toHaveURL('/#bridges');
+});
+
+for (const width of [320, 1280]) {
+  test(`the guide bridge menu links to the directory and other guides at ${width} pixels`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 780 });
+    await page.goto('/modbus/configuration');
+    if (width === 320) {
+      await page.getByRole('button', { name: 'mobile navigation' }).click();
+    }
+
+    await page.getByRole('button', { name: 'Bridges', exact: true }).press('Enter');
+    await expect(page.getByRole('link', { name: 'All bridges', exact: true })).toHaveAttribute(
+      'href',
+      'https://open-mqtt-bridges.github.io/#bridges',
+    );
+    for (const { slug, name, documentation } of catalog) {
+      await expect(page.getByRole('link', { name, exact: true })).toHaveAttribute(
+        'href',
+        slug === 'modbus' ? '/modbus/' : documentation,
+      );
+    }
+  });
+}
+
+test('guide branding links home and the outline includes subsection headings', async ({ page }) => {
+  await page.setViewportSize({ width: 1575, height: 1273 });
+  await page.goto('/adguardhome/configuration');
+  const home = page.getByRole('link', { name: 'Open MQTT Bridges', exact: true });
+  const bridgeBrand = page.getByRole('navigation', { name: 'Sidebar Navigation' }).locator('.bridge-brand');
+  await expect(home.locator('img')).toBeVisible();
+  await expect(home).toHaveAttribute('href', '/#bridges');
+  await expect(bridgeBrand).toHaveText('AdGuard Home MQTT Bridge');
+  await expect(bridgeBrand.locator('img')).toBeVisible();
+
+  const outline = page.getByRole('navigation', { name: 'On this page' });
+  const section = outline.getByRole('link', { name: 'MQTT TLS certificates', exact: true });
+  await section.click();
+  await expect(page).toHaveURL('/adguardhome/configuration#mqtt-tls-certificates');
+
+  await home.click();
+  await expect(page).toHaveURL('/#bridges');
+});
+
+test('the PocketBase overview shows its bridge logo', async ({ page }) => {
+  await page.goto('/pocketbase/');
+  await expect(page.getByRole('img', { name: 'PocketBase MQTT Bridge logo' })).toBeVisible();
+});
+
 test.describe('without JavaScript', () => {
   test.use({ javaScriptEnabled: false });
 

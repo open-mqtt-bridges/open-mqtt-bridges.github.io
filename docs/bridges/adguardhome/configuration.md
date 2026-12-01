@@ -1,6 +1,10 @@
 # Configuration
 
-### 🌍 Environment Variables
+The bridge reads its settings from environment variables. Set the MQTT connection and AdGuard Home URL first, then choose a topic prefix and adjust polling only if the defaults do not fit your setup.
+
+<a id="🌍-environment-variables"></a>
+
+## Environment variables
 | Variable                 | Type   | Required | Default Value | Description                                                          |
 | ------------------------ | ------ | -------- | ------------- | -------------------------------------------------------------------- |
 | MQTT_PROTOCOL            | string | no       | `'mqtt'`      | Protocol for MQTT connection                                         |
@@ -9,10 +13,10 @@
 | MQTT_USERNAME            | string | yes      |               | MQTT username                                                        |
 | MQTT_PASSWORD            | string | yes      |               | MQTT password                                                        |
 | MQTT_CLIENTID            | string | no       | *random UUID* | MQTT client ID                                                       |
-| ADGUARD_HOST             | string | yes      |               | Adguard Home hostname or IP (e.g., `http://192.168.1.50`)            |
+| ADGUARD_HOST             | string | yes      |               | AdGuard Home URL with scheme (e.g., `http://192.168.1.50`)             |
 | ADGUARD_USERNAME         | string | yes      |               | Adguard Home username                                                |
 | ADGUARD_PASSWORD         | string | yes      |               | Adguard Home password                                                |
-| ADGUARD_TOPIC            | string | yes      |               | MQTT topic prefix for Adguard Home messages                          |
+| ADGUARD_TOPIC            | string | no       | `adguard`     | MQTT topic prefix for AdGuard Home messages                          |
 | ADGUARD_POLL_INTERVAL    | number | no       | `1000`        | Poll interval in ms for Adguard Home. Set to `0` to disable polling. |
 | ADGUARD_TIMEOUT          | number | no       | `30000`       | Time (ms) of consecutive failures before increasing poll interval    |
 | ADGUARD_TIMEOUT_DURATION | number | no       | `30000`       | Poll interval in ms after timeout                                    |
@@ -20,7 +24,7 @@
 | PUSH_JSON_KEYS           | bool   | no       | `true`        | If `true`, also publish individual JSON keys as MQTT topics          |
 
 
-### MQTT TLS certificates
+## MQTT TLS certificates
 
 Set `MQTT_PASSWORD` explicitly. An empty value sends an empty password; an unset value is a configuration error.
 
