@@ -30,7 +30,15 @@ test('search works with the keyboard at 320 pixels', async ({ page }) => {
 
 test('the website bridge menu works with the keyboard at 320 pixels', async ({ page }) => {
   await page.goto('/imprint');
+  const brand = page.getByRole('link', { name: 'Open MQTT Bridges home' });
   const trigger = page.getByRole('button', { name: 'Bridges', exact: true });
+  const brandRight = await brand.evaluate((link) => {
+    const contents = document.createRange();
+    contents.selectNodeContents(link);
+    return contents.getBoundingClientRect().right;
+  });
+  const triggerLeft = await trigger.evaluate((button) => button.getBoundingClientRect().left);
+  expect(brandRight).toBeLessThanOrEqual(triggerLeft);
   await trigger.press('Enter');
   const menu = page.getByRole('menu');
   for (const { name, documentation } of catalog) {
