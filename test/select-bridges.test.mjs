@@ -17,6 +17,7 @@ test('validates coverage even when nothing is affected and routes Ping to both j
   );
   assert.deepEqual(all.ping, ['ping']);
   assert.deepEqual(all['ping-container'], ['ping']);
+  assert.deepEqual(all['philips-hue'], ['philips-hue']);
   assert.deepEqual(Object.values(selectJobs(inventory, active, [])).flat(), []);
   assert.throws(() => selectJobs(inventory.slice(1), active, []), /missing check assignment/i);
   assert.throws(() => selectJobs([...inventory, inventory[0]], active, []), /duplicate bridge/i);
@@ -33,8 +34,8 @@ test('selects the owning bridge for source or guide changes, all for shared CI, 
 });
 
 test('shared runtime changes select their consumers plus any directly changed bridge', () => {
-  const consumers = ['homeconnect', 'landroid', 'philips-hue', 'pocketbase', 'roborock', 'wled'];
-  const active = [...consumers, 'adguardhome', 'display', 'modbus', 'ping'];
+  const consumers = ['homeconnect', 'landroid', 'pocketbase', 'roborock', 'wled'];
+  const active = [...consumers, 'adguardhome', 'display', 'modbus', 'philips-hue', 'ping'];
   assert.deepEqual(selectBridges(['libs/mqtt/index.js'], active), consumers);
   assert.deepEqual(
     selectBridges(['libs/config/package.json', 'bridges/ping/src/main.rs'], active),

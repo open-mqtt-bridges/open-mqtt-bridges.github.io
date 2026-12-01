@@ -33,7 +33,9 @@ export async function smokeReleaseImage({ slug, source, image, version, revision
   assert.match(inspected.Id, /^sha256:[0-9a-f]{64}$/);
   assert.equal(inspected.Config.Labels['org.opencontainers.image.version'], version);
   assert.equal(inspected.Config.Labels['org.opencontainers.image.revision'], revision);
-  const nativeAdGuard = slug === 'adguardhome' && existsSync(resolve(source, 'bridges', slug, 'Cargo.toml'));
+  const isRust = existsSync(resolve(source, 'bridges', slug, 'Cargo.toml'));
+  const nativeAdGuard = slug === 'adguardhome' && isRust;
+  const nativeHue = slug === 'philips-hue' && isRust;
   if (slug === 'modbus' || nativeAdGuard) {
     const name = nativeAdGuard ? 'adguard-mqtt-bridge' : 'modbus-mqtt-bridge';
     assert.equal(run('run', '--rm', '--network', 'none', inspected.Id, '--version'), `${name} ${version}`);
@@ -79,7 +81,9 @@ export async function smokeReleaseImage({ slug, source, image, version, revision
       if (nest.has(slug)) {
         let body;
         try {
-          body = run('exec', name, 'node', '-e', requestHealth);
+          body = nativeHue
+            ? run('exec', name, 'hue-mqtt-bridge', '--healthcheck')
+            : run('exec', name, 'node', '-e', requestHealth);
         } catch {
           /* HTTP is not listening yet. */
         }

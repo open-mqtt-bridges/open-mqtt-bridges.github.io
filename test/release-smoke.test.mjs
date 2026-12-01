@@ -84,3 +84,9 @@ test('verifies the Rust AdGuard executable while accepting a historical Node sou
   assert.equal(await smokeReleaseImage({ ...adguard, source: `${base.source}/test` }, legacy.run), id);
   assert.ok(legacy.calls.every((args) => args.at(-1) !== '--version'));
 });
+
+test('probes the packaged Hue binary on native tags', async () => {
+  const native = fixture();
+  assert.equal(await smokeReleaseImage({ ...base, slug: 'philips-hue' }, native.run), id);
+  assert.ok(native.calls.some((args) => args.at(-1) === '--healthcheck'));
+});

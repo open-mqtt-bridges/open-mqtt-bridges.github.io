@@ -9,7 +9,7 @@ The pinned toolchain and `Cargo.lock` define the build. Run these commands from 
 - `cargo test --locked --all-targets`
 - `cargo build --locked --release`
 
-The broker contract test starts the actual binary against a loopback fixture. The image smoke test checks the numeric user and verifies startup, broker loss, and recovery with a read-only `.env` mount. See the [migration quickstart](../../../specs/912-port-adguard-hue-to-rust/quickstart.md) for the isolated MQTT and upstream API fixture.
+The broker contract test starts the actual binary against a loopback fixture. The image smoke test checks the numeric user and verifies startup, broker loss, and recovery with a read-only `.env` mount. The end-to-end fixture in `tests/fixtures/` checks the MQTT and upstream API behavior of a built image.
 
 Document changed public behavior and declaration contracts at their owning boundary, including inputs, outputs, errors and side effects where they are not obvious. Existing lint/type checks do not prove documentation coverage. Keep imports, comments and intentional formatting conventions intact; scope fixes to the task.
 

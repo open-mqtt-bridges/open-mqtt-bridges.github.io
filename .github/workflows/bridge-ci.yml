@@ -106,6 +106,24 @@ jobs:
           cargo test --locked --all-targets
       - run: docker build --tag adguard-mqtt-bridge:ci bridges/adguardhome
       - run: bash bridges/adguardhome/test/container-smoke.sh adguard-mqtt-bridge:ci
+  philips-hue:
+    needs: select
+    if: contains(fromJSON(needs.select.outputs.jobs)['philips-hue'], 'philips-hue')
+    runs-on: ubuntu-latest
+    defaults:
+      run: { working-directory: bridges/philips-hue }
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          cargo fmt --all --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked --all-targets
+      - run: |
+          version=$(awk -F '"' '/^version = / {print $2; exit}' Cargo.toml)
+          docker build --tag hue-mqtt-bridge:ci \
+            --label "org.opencontainers.image.version=$version" --label "org.opencontainers.image.revision=$GITHUB_SHA" .
+          test "$(docker run --rm --network none --entrypoint id hue-mqtt-bridge:ci -u)" = 10001
+          node ../../scripts/smoke-release-image.mjs philips-hue ../.. hue-mqtt-bridge:ci "$version" "$GITHUB_SHA"
   display:
     needs: select
     if: contains(fromJSON(needs.select.outputs.jobs).display, 'display')
