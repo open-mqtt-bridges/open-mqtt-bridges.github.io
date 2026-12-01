@@ -1,0 +1,5 @@
+mqtt: { host: broker, clientId: hue-contract, reconnectDelayMs: 200 }
+instances:
+  - { id: first, topic: fixture/first, host: 'api:8080', username: first, interval: 60000 }
+  - { id: second, topic: fixture/second, host: 'api:8080', username: second, interval: 60000 }
+  - { id: disabled, enabled: false, topic: fixture/disabled, host: 'api:8080', username: disabled }
