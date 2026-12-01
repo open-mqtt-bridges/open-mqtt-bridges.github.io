@@ -13,6 +13,8 @@ docker build -t adguard-node:baseline "$baseline/bridges/adguardhome"
 docker buildx build --load --build-context "bridge-libs=$baseline/libs" \
   -t hue-node:baseline "$baseline/bridges/philips-hue"
 bash "$baseline/bridges/adguardhome/test/container-smoke.sh" adguard-node:baseline
+python3 bridges/adguardhome/tests/fixtures/check_adguard_image.py \
+  adguard-node:baseline --expect-legacy-parse-failure
 ```
 
 For the Hue startup fixture, run Mosquitto `2.0.22` with `listener 1883` and `allow_anonymous true` on an internal Docker network only, with the network alias `broker`. Run `hue-node:baseline` on the same network with this fixture mounted read-only at `/app/config/config.yml`:
@@ -26,6 +28,8 @@ instances:
 From within the Hue container, assert that `http://127.0.0.1:3000/health` and `/readyz` return `200`. The startup fixture has no reachable Hue API; broker readiness must still report `{"status":"ok"}`.
 
 Baseline validation (T001): both Node images built on Linux/amd64. AdGuard's image build passed its five Node tests; its container smoke passed startup, broker loss, and recovery. Hue reported `hue-mqtt-bridge` version `1.0.3` and returned `200` from both probes.
+
+AdGuard behavior capture (T003): all four output-switch combinations passed for status, statistics, and both forms of the protection command. The Node process exited on malformed JSON without sending an upstream request; the candidate must keep processing. Run the candidate against the same harness without `--expect-legacy-parse-failure`.
 
 Capture the [compatibility contract](contracts/compatibility.md) against these images before replacing the Node code. Run old and new consumers in turn with the same configuration. After testing, remove the disposable fixture worktree with `git worktree remove "$baseline"`.
 

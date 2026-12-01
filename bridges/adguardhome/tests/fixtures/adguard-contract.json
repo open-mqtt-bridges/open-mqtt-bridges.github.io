@@ -1,0 +1,22 @@
+{
+  "status": { "protection_enabled": true, "nested": { "name": "fixture" }, "servers": ["one", "two"] },
+  "stats": { "num_dns_queries": 42, "dns_queries": [20, 22] },
+  "commands": [
+    { "payload": { "cmd": "push-status" }, "requests": [{ "method": "GET", "path": "/control/status" }] },
+    { "payload": { "cmd": "push-stats" }, "requests": [{ "method": "GET", "path": "/control/stats" }] },
+    {
+      "payload": { "cmd": "set-protection", "value": { "enabled": false, "duration": 12000 } },
+      "requests": [
+        { "method": "POST", "path": "/control/protection", "body": { "enabled": false, "duration": 12000 } },
+        { "method": "GET", "path": "/control/status" }
+      ]
+    },
+    {
+      "payload": { "cmd": "set-protection", "value": { "enabled": true } },
+      "requests": [
+        { "method": "POST", "path": "/control/protection", "body": { "enabled": true, "duration": 0 } },
+        { "method": "GET", "path": "/control/status" }
+      ]
+    }
+  ]
+}
