@@ -11,5 +11,5 @@ overrides:
   multer@2.2.0: 2.3.0
   brace-expansion@>=2.0.0 <2.1.7: 2.1.7
   minimatch: ^11.0.5
-  glob: ^14.0.4
+  glob: ^14.0.7
   homebridge-roborock-matter: 3.42.0
