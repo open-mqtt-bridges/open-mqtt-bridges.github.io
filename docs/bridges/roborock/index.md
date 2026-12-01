@@ -27,4 +27,12 @@ features:
 
 Every installation is defined in `config/config.yml`. Continue with [configuration](/configuration), [authentication](/authentication), or the [MQTT contract](/mqtt).
 
+## How it works
+
+The bridge initializes a Roborock cloud session and publishes robot status under device-specific MQTT topics. It also exposes room data, a path to the rendered map, and an allowlist of commands such as pause and charge.
+
+## Set up your first robot
+
+Start with [Getting started](./getting-started.md) for account setup and the first state message. Check the [MQTT contract](./mqtt.md) for topic and payload details.
+
 For local WLED controllers in the same MQTT installation, see the [WLED MQTT Bridge documentation](https://open-mqtt-bridges.github.io/wled/).
