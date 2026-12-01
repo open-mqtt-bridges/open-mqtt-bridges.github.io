@@ -1,0 +1,23 @@
+{
+  "connect": {
+    "persistentSession": true,
+    "username": "fixture",
+    "passwords": ["fixture", ""],
+    "defaultKeepAliveSeconds": 60,
+    "will": { "topic": "adguard/online", "payload": "false", "qos": 0, "retain": false }
+  },
+  "transports": {
+    "plain": ["mqtt", "tcp"],
+    "tls": ["mqtts", "ssl", "tls"],
+    "webSocket": ["ws", "wss"],
+    "webSocketTarget": "/?EIO=3&transport=websocket",
+    "webSocketSubprotocol": "mqtt"
+  },
+  "tls": [
+    { "trustPrivateCa": false, "hostname": "broker", "connect": false },
+    { "trustPrivateCa": true, "hostname": "broker", "connect": true },
+    { "trustPrivateCa": true, "hostname": "wrong", "connect": false }
+  ],
+  "largePublish": { "topic": "fixture/adguard/stats", "payloadBytes": 65536, "qos": 0, "retain": false },
+  "reconnect": { "sessionPresent": [false, true], "disconnectBeforeSubAck": true, "offlinePayloads": ["first", "second"] }
+}

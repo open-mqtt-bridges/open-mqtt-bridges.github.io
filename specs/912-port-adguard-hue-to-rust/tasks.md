@@ -18,7 +18,7 @@ description: 'Implementation tasks for the AdGuard Home and Philips Hue Rust por
 
 **Purpose**: Establish the runtime and release compatibility gates before replacing application code.
 
-- [ ] T002 Record and exercise the transport/library fixtures specified in `specs/912-port-adguard-hue-to-rust/research.md` under `bridges/adguardhome/tests/fixtures/` and `bridges/philips-hue/tests/fixtures/`; settle the MQTT CONNECT, offline QoS 0, TLS and packet-size checks and Hue YAML compatibility, with expectations from the Node baseline.
+- [x] T002 Record and exercise the transport/library fixtures specified in `specs/912-port-adguard-hue-to-rust/research.md` under `bridges/adguardhome/tests/fixtures/` and `bridges/philips-hue/tests/fixtures/`; settle the MQTT CONNECT, offline QoS 0, TLS and packet-size checks and Hue YAML compatibility, with expectations from the Node baseline.
 
 ## Phase 3: User Story 1 - Upgrade AdGuard Home in place (P1, MVP)
 

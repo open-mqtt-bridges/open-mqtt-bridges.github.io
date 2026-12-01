@@ -1,0 +1,18 @@
+mqtt:
+  host: broker
+  clientId: ''
+  username: ''
+  password: ''
+instances:
+  - id: main
+    topic: fixture/main
+    host: '127.0.0.1:9'
+    username: yes
+    interval: &delay 1250.5
+    lights: []
+  - id: disabled
+    topic: fixture/disabled
+    enabled: false
+    host: '127.0.0.1:9'
+    username: '123'
+    interval: *delay
