@@ -2,7 +2,7 @@
 
 Copy `config/config.example.yml` to `config/config.yml`. The container reads `/app/config/config.yml`; use `CONFIG_FILE` or `--config <path>` only when the file is stored elsewhere.
 
-All bridges use the same top-level shape:
+Configure the shared MQTT connection under `mqtt` and list the mower accounts under `instances`:
 
 ```yaml
 mqtt:
