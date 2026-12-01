@@ -14,10 +14,8 @@ updates:
       interval: weekly
   - package-ecosystem: npm
     directories:
-      - /bridges/adguardhome
       - /bridges/homeconnect
       - /bridges/landroid
-      - /bridges/philips-hue
       - /bridges/pocketbase
       - /bridges/roborock
       - /bridges/wled
@@ -27,7 +25,7 @@ updates:
       nestjs:
         patterns: ['@nestjs/*']
   - package-ecosystem: cargo
-    directories: [/bridges/display, /bridges/modbus, /bridges/ping]
+    directories: [/bridges/adguardhome, /bridges/display, /bridges/modbus, /bridges/philips-hue, /bridges/ping]
     schedule:
       interval: weekly
   - package-ecosystem: docker

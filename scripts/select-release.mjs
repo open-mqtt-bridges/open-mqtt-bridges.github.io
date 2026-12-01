@@ -1,4 +1,4 @@
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -13,7 +13,7 @@ export function selectRelease(tag, root = '.') {
   const image = publishers[slug];
   const prefix = `bridges/${slug}`;
   let manifestVersion;
-  if (slug === 'modbus' || slug === 'display') {
+  if (existsSync(join(root, prefix, 'Cargo.toml'))) {
     const section = read(`${prefix}/Cargo.toml`)
       .split(/^\[package\]\s*$/m)[1]
       ?.split(/^\[/m)[0];

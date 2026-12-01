@@ -1,5 +1,16 @@
 # Readiness verification
 
+## Rust replacement and rollback
+
+On 2026-12-01, an isolated Mosquitto and Hue API fixture passed a sequential Node → Rust → Node replacement with the same broker client ID and read-only YAML mount. Each step had one command consumer, returned HTTP 200 on `/health` and `/readyz`, discovered lights, and accepted a light-state command. The Rust image also passed instance isolation, CORS preflight, and broker loss and recovery.
+
+- Reference image: `sha256:024af5176b29067dff39b65d07a15d901b8940bc55392cf6630137c87f969f1e`
+- Rust image: `sha256:3eb57e9dded91968ebb7235a72424c61e4f2dc18d39529d215a2237077f4bb56`
+
+The fixture used synthetic devices and credentials. No physical devices or production services were changed.
+
+## Historical Node verification
+
 Verified locally on 2026-11-09. Public deployments remain pending the user’s merge approval.
 
 ## Checks

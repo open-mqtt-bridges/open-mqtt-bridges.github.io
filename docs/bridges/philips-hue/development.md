@@ -2,13 +2,12 @@
 
 ## Toolchain and checks
 
-The manifest, owning lockfile and existing CI define the toolchain. Use `pnpm@11.28.9` where applicable. Preserve the established formatter/linter configuration; do not edit generated or vendored code. Run these commands from `bridges/philips-hue/`:
+Use the Rust version in `rust-toolchain.toml`. Run these commands from `bridges/philips-hue/`:
 
-- `pnpm install --frozen-lockfile`
-- `pnpm lint`
-- `pnpm typecheck`
-- `pnpm test`
-- `pnpm build`
+- `cargo fmt --all --check`
+- `cargo clippy --locked --all-targets -- -D warnings`
+- `cargo test --locked --all-targets`
+- `cargo build --locked --release`
 
 Document changed public behavior and declaration contracts at their owning boundary, including inputs, outputs, errors and side effects where they are not obvious. Existing lint/type checks do not prove documentation coverage. Keep imports, comments and intentional formatting conventions intact; scope fixes to the task.
 
@@ -22,4 +21,4 @@ Follow the [organization contribution guide](https://github.com/open-mqtt-bridge
 
 ## Container health version
 
-The container build derives version.env from package.json and Node loads it at startup. The /health version therefore matches the released package even when the image starts without a package manager. An explicit npm_package_version environment value retains precedence. CI compares the container HTTP health response against the manifest version.
+The container reports the Cargo version at `/health`. The `hue-mqtt-bridge --healthcheck` command reads that endpoint on loopback. CI checks the response against the manifest version.

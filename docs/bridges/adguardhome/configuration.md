@@ -22,9 +22,11 @@
 
 ### MQTT TLS certificates
 
+Set `MQTT_PASSWORD` explicitly. An empty value sends an empty password; an unset value is a configuration error.
+
 With `MQTT_PROTOCOL=mqtts`, the bridge verifies the broker certificate chain and hostname. Brokers using an untrusted issuer or a certificate that does not match `MQTT_HOST` will fail to connect. Plain `mqtt` connections retain their existing behavior and do not provide TLS encryption.
 
-For a private certificate authority, set [`NODE_EXTRA_CA_CERTS`](https://nodejs.org/api/cli.html#node_extra_ca_certsfile) to a PEM file containing the trusted CA certificate. Node reads this setting when the process starts, so set it in the process/container environment rather than relying on the application's `.env` loader. The broker certificate must still match its hostname.
+For a private certificate authority, set `NODE_EXTRA_CA_CERTS` to a PEM file containing the trusted CA certificates. This existing environment variable adds roots to the default trust store. Set it in the process/container environment instead of the application's `.env` file. The broker certificate must still match its hostname.
 
 For Docker Compose, add these entries to your existing service configuration:
 
@@ -37,4 +39,3 @@ environment:
 volumes:
   - ./mqtt-ca.pem:/app/certs/mqtt-ca.pem:ro
 ```
-

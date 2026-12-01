@@ -4,7 +4,7 @@
   ["homeconnect", "node"],
   ["landroid", "node"],
   ["modbus", "modbus"],
-  ["philips-hue", "node"],
+  ["philips-hue", "philips-hue"],
   ["ping", "ping"],
   ["pocketbase", "node"],
   ["roborock", "node"],

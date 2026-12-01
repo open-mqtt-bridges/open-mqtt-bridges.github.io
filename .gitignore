@@ -8,6 +8,7 @@ docs/.vitepress/cache/
 .env.*
 
 # AdGuard Home
+/bridges/adguardhome/target/
 /bridges/adguardhome/**/build/
 /bridges/adguardhome/**/.DS_Store
 /bridges/adguardhome/**/*.env
@@ -28,6 +29,7 @@ docs/.vitepress/cache/
 /bridges/landroid/config/config.yml
 /bridges/landroid/**/*.auth.json
 /bridges/philips-hue/**/node_modules
+/bridges/philips-hue/target/
 /bridges/philips-hue/**/coverage
 /bridges/philips-hue/config/config.yml
 /bridges/philips-hue/config/*.auth.json

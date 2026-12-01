@@ -53,7 +53,7 @@ ADGUARD_PASSWORD=fixture
 ADGUARD_POLL_INTERVAL=0
 EOF
     runtime=(--read-only -v "$tmp/bridge.yml:/app/.env:ro")
-    probe=(node readycheck.cjs)
+    probe=(adguard-mqtt-bridge --readycheck)
     ;;
   *) echo "No native readiness fixture for $slug" >&2; exit 2 ;;
 esac

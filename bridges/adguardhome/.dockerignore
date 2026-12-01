@@ -1,6 +1,7 @@
 # Only application sources and manifests belong in the image build context.
 .git
 node_modules
+target
 build
 dist
 .agents

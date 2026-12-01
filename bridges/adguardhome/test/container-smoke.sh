@@ -3,6 +3,6 @@
 set -euo pipefail
 root=$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)
 image="${1:-adguard-mqtt-bridge:ci}"
-test "$(docker image inspect -f '{{.Config.User}}' "$image")" = node
-test "$(docker run --rm --network none --entrypoint node "$image" -p 'process.getuid()')" = 1000
+test "$(docker image inspect -f '{{.Config.User}}' "$image")" = 1000:1000
+test "$(docker run --rm --network none --entrypoint id "$image" -u)" = 1000
 bash "$root/scripts/check-native-readiness.sh" adguardhome "$image"

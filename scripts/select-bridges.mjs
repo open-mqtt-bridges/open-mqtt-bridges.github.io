@@ -4,11 +4,19 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { loadCatalog } from './catalog.mjs';
 
-const fixed = ['adguardhome', 'display', 'modbus', 'ping'];
+const fixed = ['adguardhome', 'display', 'modbus', 'philips-hue', 'ping'];
 
 /** Validate the complete inventory before filtering it; a successful check must not hide missing coverage. */
 export function selectJobs(inventory, active, affected) {
-  const jobs = { node: [], adguardhome: [], display: [], modbus: [], ping: [], 'ping-container': [] };
+  const jobs = {
+    node: [],
+    adguardhome: [],
+    display: [],
+    modbus: [],
+    'philips-hue': [],
+    ping: [],
+    'ping-container': [],
+  };
   const known = new Set(active);
   const seen = new Set();
   const selected = new Set(affected);
