@@ -1,6 +1,6 @@
-# Getting Started
+# Getting started
 
-This guide gets the bridge from zero to first MQTT payload.
+Read one Modbus point and confirm its MQTT payload before adding more devices or enabling writes.
 
 ## Prerequisites
 
@@ -53,7 +53,7 @@ You should see payloads on topics like:
 
 ## 4. Verify write path (`/set`)
 
-Publish a write command to a writable point:
+Only test the write path if you need it. Start with a simulator or a point you know is safe to change. Publish a non-retained command to a configured writable point:
 
 ```bash
 mosquitto_pub -h <mqtt-host> -t 'modbus/example-device/status/example_coil/set' -m true

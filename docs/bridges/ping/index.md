@@ -29,6 +29,9 @@ features:
     details: Run without container capabilities using Linux ICMP datagram sockets.
 ---
 
-The bridge does not discover devices, probe IPv6 addresses, or receive MQTT
-commands. Start with the [Docker Compose quickstart](./getting-started.md) or
+## What the bridge monitors
+
+The bridge reports reachability and round-trip time for the IPv4 targets you explicitly configure. It does not discover devices, probe IPv6 addresses, or receive MQTT commands. Use stable IDs to identify the same targets across deployments.
+
+Start with the [Docker Compose quickstart](./getting-started.md) or
 review [how to migrate a legacy deployment](./operations.md#legacy-cutover-and-rollback).
