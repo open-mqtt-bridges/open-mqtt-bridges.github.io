@@ -12,6 +12,8 @@ test('selects only the named publisher and preserves historical image naming', (
   const display = selectRelease(`display/v${cargoVersion}`);
   assert.equal(display.immutable, cargoVersion);
   assert.ok(display.aliases.includes(cargoVersion.split('.').slice(0, 2).join('.')));
+  const adguardVersion = /^version = "([^"]+)"$/m.exec(readFileSync('bridges/adguardhome/Cargo.toml', 'utf8'))[1];
+  assert.equal(selectRelease(`adguardhome/v${adguardVersion}`).immutable, adguardVersion);
 });
 
 test('rejects archive, recovery, malformed, unknown, unpublished, and mismatched tags', () => {

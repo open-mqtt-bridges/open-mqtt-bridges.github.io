@@ -8,10 +8,7 @@ Commands are sent via the MQTT topic:
 ${TOPIC}/cmd
 ```
 
-After a command is executed, the value is reset to `null`.
-
-Available commands:
-- []
+Handled commands receive an empty, non-retained acknowledgment on the same topic. Malformed commands are ignored without interrupting processing.
 
 #### Push Status
 Fetch status information and publish to `${TOPIC}/status`.
@@ -111,5 +108,4 @@ Enable or disable protection, then fetch status & publish to `${TOPIC}/status`.
   }
 }
 ```
-
 

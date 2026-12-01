@@ -99,6 +99,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+      - run: |
+          cd bridges/adguardhome
+          cargo fmt --all --check
+          cargo clippy --locked --all-targets -- -D warnings
+          cargo test --locked --all-targets
       - run: docker build --tag adguard-mqtt-bridge:ci bridges/adguardhome
       - run: bash bridges/adguardhome/test/container-smoke.sh adguard-mqtt-bridge:ci
   display:

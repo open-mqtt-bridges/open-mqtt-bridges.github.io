@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { randomUUID } from 'node:crypto';
-import { chmodSync, copyFileSync, mkdtempSync, rmSync } from 'node:fs';
+import { chmodSync, copyFileSync, existsSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
@@ -33,8 +33,10 @@ export async function smokeReleaseImage({ slug, source, image, version, revision
   assert.match(inspected.Id, /^sha256:[0-9a-f]{64}$/);
   assert.equal(inspected.Config.Labels['org.opencontainers.image.version'], version);
   assert.equal(inspected.Config.Labels['org.opencontainers.image.revision'], revision);
-  if (slug === 'modbus') {
-    assert.equal(run('run', '--rm', '--network', 'none', inspected.Id, '--version'), `modbus-mqtt-bridge ${version}`);
+  const nativeAdGuard = slug === 'adguardhome' && existsSync(resolve(source, 'bridges', slug, 'Cargo.toml'));
+  if (slug === 'modbus' || nativeAdGuard) {
+    const name = nativeAdGuard ? 'adguard-mqtt-bridge' : 'modbus-mqtt-bridge';
+    assert.equal(run('run', '--rm', '--network', 'none', inspected.Id, '--version'), `${name} ${version}`);
   }
 
   const name = `bridge-release-smoke-${randomUUID()}`;

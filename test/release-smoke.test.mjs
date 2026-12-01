@@ -13,7 +13,13 @@ const base = {
   revision,
 };
 
-function fixture({ version = base.version, ready = true, health = { status: 'ok', version }, log = '' } = {}) {
+function fixture({
+  version = base.version,
+  ready = true,
+  health = { status: 'ok', version },
+  log = '',
+  binary = 'modbus-mqtt-bridge',
+} = {}) {
   const calls = [];
   const run = (...args) => {
     calls.push(args);
@@ -34,7 +40,7 @@ function fixture({ version = base.version, ready = true, health = { status: 'ok'
       case 'logs':
         return log;
       case 'run':
-        return args.at(-1) === '--version' ? `modbus-mqtt-bridge ${version}` : '';
+        return args.at(-1) === '--version' ? `${binary} ${version}` : '';
       case 'rm':
         return '';
       default:
@@ -66,4 +72,15 @@ test('does not return a publishable image for a failed start or mismatched ident
 test('recognizes versionless PocketBase liveness and verifies the Modbus executable', async () => {
   assert.equal(await smokeReleaseImage({ ...base, slug: 'pocketbase' }, fixture({ health: { status: 'ok' } }).run), id);
   assert.equal(await smokeReleaseImage({ ...base, slug: 'modbus' }, fixture({ log: 'mqtt loop error' }).run), id);
+});
+
+test('verifies the Rust AdGuard executable while accepting a historical Node source tree', async () => {
+  const adguard = { ...base, slug: 'adguardhome' };
+  const log = 'MQTT connection error';
+  const native = fixture({ log, binary: 'adguard-mqtt-bridge' });
+  assert.equal(await smokeReleaseImage(adguard, native.run), id);
+  assert.ok(native.calls.some((args) => args.at(-1) === '--version'));
+  const legacy = fixture({ log });
+  assert.equal(await smokeReleaseImage({ ...adguard, source: `${base.source}/test` }, legacy.run), id);
+  assert.ok(legacy.calls.every((args) => args.at(-1) !== '--version'));
 });
