@@ -27,7 +27,7 @@
     "envalid": "^9.0.0",
     "homebridge-roborock-matter": "^3.40.3",
     "js-yaml": "^5.5.0",
-    "mqtt": "^5.16.1",
+    "mqtt": "^5.17.0",
     "reflect-metadata": "^0.2.2",
     "rxjs": "^7.8.2",
     "zod": "^4.6.7"
